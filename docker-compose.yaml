@@ -5,7 +5,21 @@ services:
       dockerfile: ./apps/reservations/Dockerfile
       target: development
     command: pnpm run start:dev reservations
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/sleepr
     ports:
       - '3000:3000'
     volumes:
       - .:/usr/src/app
+    depends_on:
+      - mongo
+
+  mongo:
+    image: mongo:8.0.0
+    ports:
+      - '27017:27017'
+    volumes:
+      - mongo_data:/data/db
+
+volumes:
+  mongo_data:
